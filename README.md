@@ -7,6 +7,14 @@
 
 ---
 
+## Demo Video
+
+[![Swara Lens Demo Video](https://img.youtube.com/vi/-4rn2NSBkDo/maxresdefault.jpg)](https://youtu.be/-4rn2NSBkDo)
+
+Watch the demo on YouTube: [https://youtu.be/-4rn2NSBkDo](https://youtu.be/-4rn2NSBkDo)
+
+---
+
 ## 1. Problem and Objective
 
 Across Sri Lanka and South Asia, thousands of traditional songs, classical *ragas*, and *Sarala Gee* (සරල ගී) pieces exist exclusively as printed or handwritten swara notation (*භාත්ඛණ්ඩේ ස්වර ප්‍රස්තාර*). Because this notation exists solely as physical documents or raster images:
@@ -34,18 +42,18 @@ Across Sri Lanka and South Asia, thousands of traditional songs, classical *raga
 flowchart TD
     A["Notation Document (Photo / Scan)"] --> B["Pass 1: Layout Detection (Gemini 2.5 Flash)"]
     B --> C["Header: Title, Raga, Taal, BPM"]
-    B --> D["Line Bounding Boxes [ymin, xmin, ymax, xmax]"]
+    B --> D["Line Bounding Boxes (ymin, xmin, ymax, xmax)"]
     D --> E["Line Cropping (Pillow)"]
     E --> F["Pass 2: Line Transcription (Gemini 2.5 Flash)"]
     F --> G["Pass 3: Deterministic Rule Validator (Code)"]
-    G --> H{"Measure Beat Count & Symbols Valid?"}
-    H -- "Fail" --> I["Pass 4: Targeted Repair Agent (Gemini)"]
+    G --> H{"Measure Beat Count and Symbols Valid?"}
+    H -->|Fail| I["Pass 4: Targeted Repair Agent (Gemini)"]
     I --> J{"Repair Succeeded? (Max 2 retries)"}
-    J -- "Yes" --> G
-    J -- "No" --> K["Flag Low Confidence for Musician Review"]
-    H -- "Pass" --> L["Pass 5: Western Pitch Mapper (Code)"]
+    J -->|Yes| G
+    J -->|No| K["Flag Low Confidence for Musician Review"]
+    H -->|Pass| L["Pass 5: Western Pitch Mapper (Code)"]
     K --> L
-    L --> M["Primary Output: Graphic Score & Multi-Format Transcripts"]
+    L --> M["Primary Output: Graphic Score and Multi-Format Transcripts"]
     M --> N["PNG Sheet Image Export"]
     M --> O["Lead Sheet, ABC Notation, CSV Export"]
     L --> P["Secondary Output: Approximate Audio Preview"]
@@ -63,6 +71,7 @@ flowchart TD
 - **Music Formats**: ABC notation generator, standard CSV, aligned text, and `mido` / `scipy` audio preview.
 - **Web Interface**: `Streamlit` with clean, minimalist design and zero emoji clutter.
 - **Evaluation**: `rapidfuzz` (Levenshtein Symbol Error Rate), `pandas`, `tabulate`, `pytest`.
+
 ---
 
 ## 5. Quickstart
