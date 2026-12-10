@@ -1,0 +1,4 @@
+sample,config,symbol_error_rate,bar_validity_rate,note_accuracy,runtime_sec
+sample_geetha_01,Config A,1.0,1.0,0.0,0.0
+sample_geetha_01,Config B,0.6875,1.0,0.25,0.0
+sample_geetha_01,Config C,0.6875,1.0,0.25,0.16

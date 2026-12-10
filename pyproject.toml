@@ -1,0 +1,34 @@
+[project]
+name = "swara-lens"
+version = "0.1.0"
+description = "Swara Lens: Digitizing Sinhala Swara Notation into Western note names, playable audio, and MIDI"
+readme = "README.md"
+authors = [
+    { name = "Swara Lens Team" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "google-genai>=3.6.1",
+    "mido>=1.3.3",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "rapidfuzz>=3.14.6",
+    "scipy>=1.18.1",
+    "streamlit>=1.67.0",
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+swaralens = "swaralens.pipeline:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["swaralens"]

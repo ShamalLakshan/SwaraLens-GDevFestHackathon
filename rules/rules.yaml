@@ -1,0 +1,107 @@
+# Swara to Western Pitch Rules & Symbol Mapping for Sinhala Notation
+
+# Default reference tonic pitch (can be overridden by user in UI / pipeline)
+tonic: C
+
+# Semitone intervals relative to Tonic (Sa = 0 semitones)
+pitch_semitones:
+  sa:
+    shuddha: 0
+  re:
+    komal: 1
+    shuddha: 2
+  ga:
+    komal: 3
+    shuddha: 4
+  ma:
+    shuddha: 5
+    tivra: 6
+  pa:
+    shuddha: 7
+  dha:
+    komal: 8
+    shuddha: 9
+  ni:
+    komal: 10
+    shuddha: 11
+
+# Swara Western note name when Tonic is C (octave 4)
+swaras:
+  sa:
+    shuddha: C
+  re:
+    komal: Db
+    shuddha: D
+  ga:
+    komal: Eb
+    shuddha: E
+  ma:
+    shuddha: F
+    tivra: "F#"
+  pa:
+    shuddha: G
+  dha:
+    komal: Ab
+    shuddha: A
+  ni:
+    komal: Bb
+    shuddha: B
+
+# Octave register shifts relative to Madhya (Middle octave, e.g. Octave 4)
+octaves:
+  mandra: -1   # Dot below swara (e.g. .ස or ස̣)
+  madhya: 0    # Normal swara without dots
+  taar: +1     # Dot above swara (e.g. ˙ස or ස̇)
+
+# Sinhala characters to canonical swara tokens
+sinhala_swara_map:
+  "ස": "sa"
+  "රි": "re"
+  "රී": "re"
+  "ර": "re"
+  "ග": "ga"
+  "ම": "ma"
+  "ම්": "ma"
+  "ප": "pa"
+  "ධ": "dha"
+  "නි": "ni"
+  "නී": "ni"
+  "න": "ni"
+  "S": "sa"
+  "R": "re"
+  "G": "ga"
+  "M": "ma"
+  "P": "pa"
+  "D": "dha"
+  "N": "ni"
+
+# Rhythm and structure symbols
+symbols:
+  sustain:
+    - "-"
+    - "—"
+    - "–"
+    - "_"
+  rest:
+    - "+"
+    - "s"
+    - "S"
+    - "."
+    - "0"
+    - "ऽ"
+  bar_line: "|"
+  double_bar_line: "||"
+  repeat_start: "|:"
+  repeat_end: ":|"
+
+# Valid token types for schema enumeration
+valid_tokens:
+  - "sa"
+  - "re"
+  - "ga"
+  - "ma"
+  - "pa"
+  - "dha"
+  - "ni"
+  - "sustain"
+  - "rest"

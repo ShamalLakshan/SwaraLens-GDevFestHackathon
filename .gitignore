@@ -1,0 +1,62 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables, API keys, and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+.streamlit/secrets.toml
+secrets.toml
+
+# Cache, test, and tooling artifacts
+.cache/
+*.cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Datasets and test notation media (keep synthetic sample generator script)
+data/*
+!data/create_sample_images.py
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+
+# Audio / MIDI / exported transcript outputs
+*.wav
+*.mid
+*.midi
+*.abc
+*_lead_sheet.txt
+*_aligned_transcript.txt
+*_tokens.csv
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
